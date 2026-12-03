@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لُطف | LOTF STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ed;color:#50583d;font-family:Arial,sans-serif}
+header{background:#eeeee3;text-align:center;padding:28px 15px}
+.logo{font-size:48px;font-weight:bold;color:#68734d}
+header p{letter-spacing:3px;margin:8px}
+nav{display:flex;justify-content:center;gap:20px;padding:15px;flex-wrap:wrap}
+nav a{color:#596346;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:45px 18px;background:#e8e9dc}
+.hero h1{font-size:30px}
+.hero p{line-height:1.9}
+button{background:#71805a;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
+section{padding:25px 16px}
+h2{text-align:center;color:#68734d}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;max-width:850px;margin:auto}
+.category,.product{background:#fffdf8;border-radius:13px;padding:18px;text-align:center;box-shadow:0 2px 10px #ddd5}
+.category{font-size:19px}
+.product .photo{font-size:45px;background:#eeeee4;padding:20px;border-radius:10px}
+.product h3{font-size:16px}
+.product p{color:#85836e}
+.cart{background:#e9eadf;text-align:center;padding:25px;margin:20px 12px;border-radius:12px}
+footer{text-align:center;padding:25px;background:#e9eadf;line-height:2}
+@media(min-width:650px){.categories,.products{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">لُطف</div>
+<p>LOT F STORE</p>
+<p>Cosmetics & Care</p>
+</header>
+
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#products">المنتجات</a>
+<a href="#contact">تواصلي معنا</a>
+</nav>
+
+<div class="hero" id="home">
+<h1>أهلاً بيكي في لُطف 🌿</h1>
+<p>كل احتياجات العناية والجمال ليكي ولأطفالك في مكان واحد.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">تسوقي الآن</button>
+</div>
+
+<section id="categories">
+<h2>تصفحي أقسامنا</h2>
+<div class="categories">
+<div class="category">🌿<br>العناية بالبشرة</div>
+<div class="category">🧴<br>العناية بالجسم</div>
+<div class="category">✨<br>العناية بالشعر</div>
+<div class="category">🧸<br>منتجات الأطفال</div>
+</div>
+</section>
+
+<section id="products">
+<h2>منتجات مختارة</h2>
+<div class="products">
+<div class="product">
+<div class="photo">🧴</div>
+<h3>منتج عناية بالبشرة</h3>
+<p>السعر يضاف قريباً</p>
+<button onclick="add('منتج عناية بالبشرة')">أضيفي للسلة</button>
+</div>
+<div class="product">
+<div class="photo">✨</div>
+<h3>سيروم للعناية</h3>
+<p>السعر يضاف قريباً</p>
+<button onclick="add('سيروم للعناية')">أضيفي للسلة</button>
+</div>
+<div class="product">
+<div class="photo">🧼</div>
+<h3>منتج عناية بالجسم</h3>
+<p>السعر يضاف قريباً</p>
+<button onclick="add('منتج عناية بالجسم')">أضيفي للسلة</button>
+</div>
+<div class="product">
+<div class="photo">🧸</div>
+<h3>منتج للأطفال</h3>
+<p>السعر يضاف قريباً</p>
+<button onclick="add('منتج للأطفال')">أضيفي للسلة</button>
+</div>
+</div>
+</section>
+
+<div class="cart">
+<h2>🛍️ سلة مشترياتك</h2>
+<p id="cart">السلة فارغة حالياً</p>
+<button onclick="checkout()">إرسال الطلب</button>
+</div>
+
+<footer id="contact">
+<h3>لُطف | LOTF STORE</h3>
+<p>جمالك وعنايتك وعناية أطفالك تهمنا 🌿</p>
+<p>تابعينا لمعرفة أحدث المنتجات والعروض</p>
+</footer>
+
+<script>
+let items=[];
+function add(name){
+items.push(name);
+document.getElementById('cart').innerText=
+'عدد المنتجات: '+items.length+' — '+items.join('، ');
+}
+function checkout(){
+if(items.length===0){alert('السلة فارغة');return;}
+alert('تم تجهيز طلبك: '+items.join('، ')+
+'\nتواصلي معنا لإتمام الطلب على واتساب.');
+}
+</script>
+</body>
+</html>
